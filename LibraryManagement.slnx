@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/LibraryManagement.App/LibraryManagement.App.fsproj" />
+    <Project Path="src/LibraryManagement.Core/LibraryManagement.Core.fsproj" />
+  </Folder>
+</Solution>

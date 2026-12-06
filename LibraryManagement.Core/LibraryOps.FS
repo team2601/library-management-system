@@ -26,3 +26,15 @@ let SearchByTitle (query: string) (library: Library) : Book list =
     |> Map.toList
     |> List.map snd
     |> List.filter (fun book -> book.Title.Contains(query.Trim(), StringComparison.OrdinalIgnoreCase))
+
+
+let borrowBook (bookId: int) (date: DateTime) (library: Library) : Result<Library, string> =
+    match Map.tryFind bookId library with
+    | None -> Error $"No book with ID {bookId}."
+    | Some book ->
+        match book.Status with
+        | Borrowed since ->
+            let formattedSince = since.ToString("yyyy-MM-dd")
+            Error $"'{book.Title}' is already borrowed (since {formattedSince})."
+        | Available ->
+            Ok (Map.add bookId { book with Status = Borrowed date } library)    

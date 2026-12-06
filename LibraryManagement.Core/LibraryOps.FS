@@ -38,3 +38,11 @@ let borrowBook (bookId: int) (date: DateTime) (library: Library) : Result<Librar
             Error $"'{book.Title}' is already borrowed (since {formattedSince})."
         | Available ->
             Ok (Map.add bookId { book with Status = Borrowed date } library)    
+
+let returnBook (bookId: int) (library: Library) : Result<Library, string> =
+    match Map.tryFind bookId library with
+    | None -> Error $"No book with ID {bookId}."
+    | Some book ->
+        match book.Status with
+        | Available -> Error $"'{book.Title}' is not borrowed."
+        | Borrowed _ -> Ok (Map.add bookId { book with Status = Available } library)

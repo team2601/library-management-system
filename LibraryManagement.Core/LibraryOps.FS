@@ -1,5 +1,16 @@
+module LibraryManagement.Core.LibraryOps
+
+open System
+
+let empty : Library = Map.empty
+
+let private nextId (library: Library) =
+    if Map.isEmpty library then 1
+    else (library |> Map.toSeq |> Seq.map fst |> Seq.max) + 1
+
+let private isBlank (s: string) = String.IsNullOrWhiteSpace s
 let addBook (title: string) (author: string) (genre: string) (library: Library) : Result<Library, string> =
-    if isBlank title  isBlank author  isBlank genre then
+    if isBlank title || isBlank author || isBlank genre then
         Error "Title, author and genre are all required."
     else
         let book =
@@ -9,3 +20,9 @@ let addBook (title: string) (author: string) (genre: string) (library: Library) 
               Genre = genre.Trim()
               Status = Available }
         Ok (Map.add book.Id book library)
+
+let SearchByTitle (query: string) (library: Library) : Book list =
+    library
+    |> Map.toList
+    |> List.map snd
+    |> List.filter (fun book -> book.Title.Contains(query.Trim(), StringComparison.OrdinalIgnoreCase))

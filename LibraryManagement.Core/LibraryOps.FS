@@ -46,3 +46,15 @@ let returnBook (bookId: int) (library: Library) : Result<Library, string> =
         match book.Status with
         | Available -> Error $"'{book.Title}' is not borrowed."
         | Borrowed _ -> Ok (Map.add bookId { book with Status = Available } library)
+
+let allBooks (library: Library) : Book list =
+    library |> Map.toList |> List.map snd
+
+let isBorrowed (book: Book) =
+    match book.Status with
+    | Borrowed _ -> true
+    | Available -> false
+
+
+let availableBooks library = allBooks library |> List.filter (isBorrowed >> not)
+let borrowedBooks library = allBooks library |> List.filter isBorrowed

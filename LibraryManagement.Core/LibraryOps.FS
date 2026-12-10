@@ -58,3 +58,23 @@ let isBorrowed (book: Book) =
 
 let availableBooks library = allBooks library |> List.filter (isBorrowed >> not)
 let borrowedBooks library = allBooks library |> List.filter isBorrowed
+
+let statusLabel (book: Book) =
+    match book.Status with
+    | Available -> "Available"
+    | Borrowed date ->
+        let formattedDate = date.ToString("yyyy-MM-dd")
+        $"Borrowed ({formattedDate})"
+
+// ---------- Sample data so the demo does not start empty ----------
+let sample : Library =
+    [ ("Clean Code", "Robert C. Martin", "Programming")
+      ("Dune", "Frank Herbert", "Science Fiction")
+      ("The Hobbit", "J. R. R. Tolkien", "Fantasy")
+      ("Sapiens", "Yuval Noah Harari", "History") ]
+    |> List.fold
+        (fun lib (title, author, genre) ->
+            match addBook title author genre lib with
+            | Ok updated -> updated
+            | Error _ -> lib)
+        empty

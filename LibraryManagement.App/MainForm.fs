@@ -123,7 +123,7 @@ type MainForm() as this =
     // Redraw the table from the current library, the search text and the filter
     let refreshGrid () =
         grid.Rows.Clear()
-        for book in searchByTitle txtSearch.Text library |> List.filter matchesFilter do
+        for book in SearchByTitle txtSearch.Text library |> List.filter matchesFilter do
             let rowIndex =
                 grid.Rows.Add([| box book.Id; box book.Title; box book.Author; box book.Genre; box (statusLabel book) |])
             grid.Rows.[rowIndex].DefaultCellStyle.BackColor <-

@@ -5,7 +5,7 @@
     <UseWindowsForms>true</UseWindowsForms>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="Mainform.fs" />
+    <Compile Include="MainForm.fs" />
     <Compile Include="Program.fs" />
   </ItemGroup>
   <ItemGroup>

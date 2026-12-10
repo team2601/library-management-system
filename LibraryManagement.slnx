@@ -1,5 +1,4 @@
 <Solution>
     <Project Path="LibraryManagement.App/LibraryManagement.App.fsproj" />
     <Project Path="LibraryManagement.Core/LibraryManagement.Core.fsproj" />
-  </Folder>
 </Solution>
